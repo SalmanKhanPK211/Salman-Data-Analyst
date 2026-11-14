@@ -1,113 +1,112 @@
 import { Variants, Transition } from "framer-motion";
 
-// Consistent easing curves
+// Ultra-smooth Apple-grade easing curve
+export const ultraSmoothEase = [0.16, 1, 0.3, 1];
+
+// Default smooth transition
 export const transitionSmooth: Transition = {
-  duration: 0.6,
-  ease: [0.22, 1, 0.36, 1],
+  duration: 0.75,
+  ease: ultraSmoothEase,
 };
 
+// Gentle slow transition for large elements
 export const transitionSlow: Transition = {
-  duration: 0.85,
-  ease: [0.22, 1, 0.36, 1],
+  duration: 1.0,
+  ease: ultraSmoothEase,
 };
 
-export const transitionSpring: Transition = {
+// Fluid, cushioned spring physics for interactive elements (hover, tap, toggles)
+export const transitionFluidSpring: Transition = {
   type: "spring",
-  stiffness: 280,
-  damping: 24,
+  stiffness: 220,
+  damping: 22,
+  mass: 0.8,
 };
 
-// Fade up animation
-export const fadeUpVariants: Variants = {
-  hidden: { opacity: 0, y: 28 },
+// Snappy spring for small icons and active pills
+export const transitionSnappySpring: Transition = {
+  type: "spring",
+  stiffness: 380,
+  damping: 30,
+};
+
+// Fade up with soft blur (eliminates harsh pop-ins)
+export const fadeUpBlurVariants: Variants = {
+  hidden: { opacity: 0, y: 32, filter: "blur(6px)" },
   visible: (custom = 0) => ({
     opacity: 1,
     y: 0,
+    filter: "blur(0px)",
     transition: {
-      duration: 0.6,
+      duration: 0.8,
       delay: custom * 0.1,
-      ease: [0.22, 1, 0.36, 1],
+      ease: ultraSmoothEase,
     },
   }),
 };
 
-// Fade in animation
-export const fadeInVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: (custom = 0) => ({
-    opacity: 1,
-    transition: {
-      duration: 0.6,
-      delay: custom * 0.1,
-      ease: "easeOut",
-    },
-  }),
-};
-
-// Slide in from left
-export const slideLeftVariants: Variants = {
-  hidden: { opacity: 0, x: -45 },
+// Slide in from left with soft blur
+export const slideLeftBlurVariants: Variants = {
+  hidden: { opacity: 0, x: -50, filter: "blur(6px)" },
   visible: (delay = 0) => ({
     opacity: 1,
     x: 0,
+    filter: "blur(0px)",
     transition: {
-      duration: 0.7,
+      duration: 0.85,
       delay,
-      ease: [0.22, 1, 0.36, 1],
+      ease: ultraSmoothEase,
     },
   }),
 };
 
-// Slide in from right
-export const slideRightVariants: Variants = {
-  hidden: { opacity: 0, x: 45 },
+// Slide in from right with soft blur
+export const slideRightBlurVariants: Variants = {
+  hidden: { opacity: 0, x: 50, filter: "blur(6px)" },
   visible: (delay = 0) => ({
     opacity: 1,
     x: 0,
+    filter: "blur(0px)",
     transition: {
-      duration: 0.7,
+      duration: 0.85,
       delay,
-      ease: [0.22, 1, 0.36, 1],
+      ease: ultraSmoothEase,
     },
   }),
 };
 
-// Scale up entrance
-export const scaleUpVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.92 },
+// Scale up entrance with blur
+export const scaleUpBlurVariants: Variants = {
+  hidden: { opacity: 0, scale: 0.9, filter: "blur(8px)" },
   visible: (delay = 0) => ({
     opacity: 1,
     scale: 1,
+    filter: "blur(0px)",
     transition: {
-      duration: 0.75,
+      duration: 0.9,
       delay,
-      ease: [0.22, 1, 0.36, 1],
+      ease: ultraSmoothEase,
     },
   }),
 };
 
 // Stagger container
-export const staggerContainer: Variants = {
+export const staggerContainer = (staggerDelay = 0.08, delayChildren = 0.05): Variants => ({
   hidden: { opacity: 0 },
-  visible: (staggerDelay = 0.1) => ({
+  visible: {
     opacity: 1,
     transition: {
       staggerChildren: staggerDelay,
-      delayChildren: 0.1,
+      delayChildren,
     },
-  }),
-};
+  },
+});
 
-// Word / letter stagger for headings
-export const wordStaggerVariants: Variants = {
-  hidden: { opacity: 0, y: 15 },
-  visible: (i: number = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      delay: i * 0.08,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  }),
+// Card hover animation variant with smooth lift
+export const smoothCardHover = {
+  rest: { y: 0, transition: { duration: 0.4, ease: ultraSmoothEase } },
+  hover: {
+    y: -6,
+    transition: { duration: 0.4, ease: ultraSmoothEase },
+  },
 };

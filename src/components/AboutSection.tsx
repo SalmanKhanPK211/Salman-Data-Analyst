@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { GraduationCap, Star, Trophy, ArrowRight } from "lucide-react";
 import aboutImg from "@/assets/about-analytics.png";
 import CountUp from "./ui/CountUp";
+import { ultraSmoothEase, transitionFluidSpring } from "@/lib/animations";
 
 const stats = [
   {
@@ -34,17 +35,21 @@ const AboutSection = () => {
     <section id="about" className="py-24 bg-[#F8FAFC] relative overflow-hidden">
       <div className="container mx-auto px-4 md:px-8 lg:px-12">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Analytics / Laptop Image (Slide in from Left) */}
+          {/* Left Column: Analytics / Laptop Image (Slide in from Left with soft blur) */}
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, x: -55, filter: "blur(8px)" }
+            }
+            whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.85, ease: ultraSmoothEase }}
             className="lg:col-span-5 flex justify-center"
           >
             <div className="relative group w-full max-w-md">
               {/* Subtle background glow */}
-              <div className="absolute -inset-2 bg-gradient-to-r from-blue-400/20 to-sky-400/20 rounded-3xl blur-xl opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
+              <div className="absolute -inset-2 bg-gradient-to-r from-blue-400/20 to-sky-400/20 rounded-3xl blur-xl opacity-60 group-hover:opacity-90 transition-opacity duration-700" />
               
               <div className="relative rounded-2xl overflow-hidden shadow-[0_12px_35px_rgba(0,112,243,0.1)] border border-blue-100/70 bg-white">
                 <img
@@ -57,12 +62,16 @@ const AboutSection = () => {
             </div>
           </motion.div>
 
-          {/* Right Column: About Content (Slide in from Right) */}
+          {/* Right Column: About Content (Slide in from Right with soft blur) */}
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, x: 55, filter: "blur(8px)" }
+            }
+            whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.85, delay: 0.1, ease: ultraSmoothEase }}
             className="lg:col-span-7 space-y-6"
           >
             {/* Tag */}
@@ -88,6 +97,7 @@ const AboutSection = () => {
                 href="#projects"
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.98 }}
+                transition={transitionFluidSpring}
                 className="group inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-[#0070F3] bg-white border border-[#0070F3] hover:bg-blue-50/70 shadow-sm transition-all duration-300"
               >
                 <span>Learn More</span>
@@ -105,21 +115,21 @@ const AboutSection = () => {
                 return (
                   <motion.div
                     key={stat.label}
-                    initial={{ opacity: 0, y: 25 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, y: 25, filter: "blur(4px)" }}
+                    whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                     viewport={{ once: true, amount: 0.3 }}
                     transition={{
-                      duration: 0.6,
+                      duration: 0.7,
                       delay: 0.25 + idx * 0.12,
-                      ease: [0.22, 1, 0.36, 1],
+                      ease: ultraSmoothEase,
                     }}
-                    className="flex flex-col items-center text-center p-3 sm:p-4 rounded-xl bg-white border border-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_25px_rgba(0,112,243,0.08)] transition-all duration-300 group"
+                    className="flex flex-col items-center text-center p-3 sm:p-4 rounded-xl bg-white border border-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_25px_rgba(0,112,243,0.09)] transition-all duration-400 group"
                   >
-                    {/* Icon with hover scale */}
+                    {/* Icon with smooth fluid spring hover */}
                     <motion.div
-                      whileHover={{ scale: 1.2, rotate: 5 }}
-                      transition={{ type: "spring", stiffness: 400, damping: 17 }}
-                      className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-blue-50 flex items-center justify-center text-[#0070F3] mb-2 sm:mb-3 group-hover:bg-[#0070F3] group-hover:text-white transition-colors duration-300"
+                      whileHover={{ scale: 1.2, rotate: 6 }}
+                      transition={transitionFluidSpring}
+                      className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-blue-50 flex items-center justify-center text-[#0070F3] mb-2 sm:mb-3 group-hover:bg-[#0070F3] group-hover:text-white transition-colors duration-400"
                     >
                       <Icon size={20} className="sm:w-6 sm:h-6" />
                     </motion.div>
@@ -130,7 +140,7 @@ const AboutSection = () => {
                         end={stat.value}
                         decimals={stat.decimals}
                         suffix={stat.suffix}
-                        duration={2}
+                        duration={2.2}
                       />
                     </div>
 

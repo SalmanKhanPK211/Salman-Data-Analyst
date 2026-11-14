@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowRight, X, ExternalLink, CheckCircle2 } from "lucide-react";
+import { ArrowRight, X, ExternalLink, CheckCircle2, Github, Globe, Sparkles } from "lucide-react";
 import projectExcel from "@/assets/project-excel.png";
 import projectPowerBI from "@/assets/project-powerbi.png";
 import projectPython from "@/assets/project-python.png";
+import projectWaterAngel from "@/assets/project-waterangel.jpg";
+import projectResearchPilot from "@/assets/project-researchpilot.png";
+import { ultraSmoothEase } from "@/lib/animations";
 
-type Project = {
+export type Project = {
   id: string;
   title: string;
   category: string;
@@ -14,28 +17,50 @@ type Project = {
   tags: string[];
   metrics: string[];
   keyHighlights: string[];
+  liveUrl?: string;
+  githubUrl?: string;
+  badge?: string;
 };
 
 const projectsData: Project[] = [
   {
-    id: "excel-cleaning",
-    title: "Excel Data Cleaning & Reporting",
-    category: "Microsoft Excel",
-    description: "Clean and organize messy data with insights and summary reports.",
-    image: projectExcel,
-    tags: ["Excel", "Data Cleaning", "Pivot Tables", "VLOOKUP", "Summary Reports"],
-    metrics: ["10,000+ Raw Rows Cleaned", "100% Data Integrity", "Automated Formulas"],
+    id: "water-angel",
+    title: "Water Angel – Smart IoT Water Management",
+    category: "IoT & Smart Analytics",
+    description: "Autonomous, offline-first IoT water monitoring and management system with predictive consumption analytics.",
+    image: projectWaterAngel,
+    tags: ["IoT", "ESP32", "FreeRTOS", "Machine Learning", "PWA", "Supabase"],
+    metrics: ["Real-time Tank Level", "TDS Quality Sensor", "Autonomous Pump Logic", "Weekly ML Forecast"],
     keyHighlights: [
-      "Removed nulls, duplicates, and inconsistent date/text formats across multi-sheet workbooks.",
-      "Engineered automated pivot table reports with dynamic conditional formatting.",
-      "Streamlined monthly business reporting turnaround time by over 45%.",
+      "Engineered dual-core ESP32 FreeRTOS firmware with ultrasonic tank level telemetry and automated relay pump protection.",
+      "Built an offline-first Progressive Web App (PWA) with Supabase real-time cloud data synchronization.",
+      "Integrated weekly ML time-series forecasting and SHAP explainability models for proactive water conservation.",
     ],
+    liveUrl: "https://water-angel.vercel.app",
+    githubUrl: "https://github.com/SalmanKhanPK211/Water_Angel",
+    badge: "Featured IoT System",
+  },
+  {
+    id: "research-pilot",
+    title: "ResearchPilot AI – Scientific Literature Copilot",
+    category: "Generative & Agentic AI",
+    description: "AI-powered academic research assistant helping researchers understand complex scientific papers 10× faster.",
+    image: projectResearchPilot,
+    tags: ["Generative AI", "Gemini 1.5", "React", "TypeScript", "Semantic Search", "Supabase"],
+    metrics: ["10× Faster Comprehension", "Multi-Paper Syntheses", "Automated Citations (BibTeX/APA)"],
+    keyHighlights: [
+      "Engineered conversational AI research assistant powered by Google Gemini 1.5 Flash / Pro models.",
+      "Automated structured paper summarization, key contribution extraction, and research gap identification.",
+      "Implemented instant multi-format citation export (BibTeX, APA, MLA) and comparative paper matrix analysis.",
+    ],
+    liveUrl: "https://paper-clarity-ai.lovable.app",
+    badge: "AI Platform",
   },
   {
     id: "sales-dashboard",
     title: "Sales Performance Dashboard",
     category: "Power BI",
-    description: "Interactive Power BI dashboard for business analytics.",
+    description: "Interactive Power BI dashboard for business analytics and executive revenue intelligence.",
     image: projectPowerBI,
     tags: ["Power BI", "DAX", "Data Modeling", "KPI Tracking", "Interactive Filters"],
     metrics: ["$2.4M Analyzed", "15+ Interactive Visuals", "Real-time Filtering"],
@@ -49,7 +74,7 @@ const projectsData: Project[] = [
     id: "eda-python",
     title: "Exploratory Data Analysis (EDA)",
     category: "Python & Pandas",
-    description: "Analyze data using Python and Pandas.",
+    description: "Statistical exploratory data analysis and hypothesis testing using Python and Pandas.",
     image: projectPython,
     tags: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
     metrics: ["99.2% Statistical Confidence", "25+ Key Hypotheses Tested", "Jupyter Notebook"],
@@ -57,6 +82,20 @@ const projectsData: Project[] = [
       "Executed comprehensive exploratory data analysis discovering non-linear user purchase correlations.",
       "Handled extreme outliers using IQR interquartile range filtering and robust normalization.",
       "Generated publication-grade distribution plots, correlation heatmaps, and trend projections.",
+    ],
+  },
+  {
+    id: "excel-cleaning",
+    title: "Excel Data Cleaning & Reporting",
+    category: "Microsoft Excel",
+    description: "Clean and organize messy data with automated formulas, pivot architectures, and summary reports.",
+    image: projectExcel,
+    tags: ["Excel", "Data Cleaning", "Pivot Tables", "VLOOKUP", "Summary Reports"],
+    metrics: ["10,000+ Raw Rows Cleaned", "100% Data Integrity", "Automated Formulas"],
+    keyHighlights: [
+      "Removed nulls, duplicates, and inconsistent date/text formats across multi-sheet workbooks.",
+      "Engineered automated pivot table reports with dynamic conditional formatting.",
+      "Streamlined monthly business reporting turnaround time by over 45%.",
     ],
   },
 ];
@@ -70,10 +109,10 @@ const ProjectsSection = () => {
       <div className="container mx-auto px-4 md:px-8 lg:px-12">
         {/* Section Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 24, filter: "blur(6px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.7, ease: ultraSmoothEase }}
           className="text-center mb-16"
         >
           <div className="inline-flex items-center gap-2 text-sm font-bold text-[#0070F3] tracking-wide uppercase mb-2">
@@ -81,8 +120,11 @@ const ProjectsSection = () => {
             <span>Featured Projects</span>
             <span className="w-5 h-[2px] bg-[#0070F3]" />
           </div>
-          <p className="text-slate-600 text-sm sm:text-base font-normal max-w-xl mx-auto">
-            Real-world projects showcasing my skills
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B132B] tracking-tight">
+            Real-World Analytics & AI Engineering
+          </h2>
+          <p className="text-slate-600 text-sm sm:text-base font-normal max-w-xl mx-auto mt-3">
+            Real-world projects showcasing data analysis, machine learning models, and full-stack AI applications
           </p>
         </motion.div>
 
@@ -91,23 +133,28 @@ const ProjectsSection = () => {
           {projectsData.map((project, index) => (
             <motion.div
               key={project.id}
-              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 35 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: 35, filter: "blur(6px)" }
+              }
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{
-                duration: 0.6,
-                delay: index * 0.12,
-                ease: [0.22, 1, 0.36, 1],
+                duration: 0.7,
+                delay: index * 0.1,
+                ease: ultraSmoothEase,
               }}
               whileHover={
                 shouldReduceMotion
                   ? {}
                   : {
                       y: -6,
-                      transition: { duration: 0.25, ease: "easeOut" },
+                      transition: { duration: 0.35, ease: ultraSmoothEase },
                     }
               }
-              className="group relative flex flex-col rounded-2xl bg-white border border-slate-100 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:border-blue-300/60 hover:shadow-[0_16px_36px_rgba(0,112,243,0.12)] transition-all duration-300 overflow-hidden"
+              className="group relative flex flex-col rounded-2xl bg-white border border-slate-100 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:border-blue-300/60 hover:shadow-[0_16px_40px_rgba(0,112,243,0.12)] transition-all duration-400 overflow-hidden cursor-pointer"
+              onClick={() => setSelectedProject(project)}
             >
               {/* Thumbnail with smooth hover zoom */}
               <div className="relative w-full h-48 sm:h-52 overflow-hidden bg-slate-900">
@@ -115,33 +162,46 @@ const ProjectsSection = () => {
                   src={project.image}
                   alt={project.title}
                   loading="lazy"
-                  className="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-106"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-35 transition-opacity duration-500" />
+                
+                {project.badge && (
+                  <div className="absolute top-3 left-3">
+                    <span className="px-2.5 py-1 rounded-md text-[10px] font-bold bg-[#0070F3] text-white shadow-sm flex items-center gap-1">
+                      <Sparkles size={11} /> {project.badge}
+                    </span>
+                  </div>
+                )}
               </div>
 
               {/* Card Body */}
               <div className="flex-1 flex flex-col p-6">
-                <h3 className="text-lg sm:text-xl font-bold text-[#0B132B] mb-2 tracking-tight group-hover:text-[#0070F3] transition-colors">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#0070F3] mb-1">
+                  {project.category}
+                </span>
+                <h3 className="text-lg sm:text-xl font-bold text-[#0B132B] mb-2 tracking-tight group-hover:text-[#0070F3] transition-colors duration-300 line-clamp-1">
                   {project.title}
                 </h3>
 
-                <p className="text-slate-600 text-sm leading-relaxed mb-6 flex-1">
+                <p className="text-slate-600 text-sm leading-relaxed mb-6 flex-1 line-clamp-2">
                   {project.description}
                 </p>
 
                 {/* View Project Button */}
-                <div className="pt-2 mt-auto border-t border-slate-100">
-                  <button
-                    onClick={() => setSelectedProject(project)}
-                    className="group/btn inline-flex items-center gap-2 text-sm font-semibold text-[#0070F3] hover:text-[#0051B3] transition-colors"
-                  >
+                <div className="pt-2 mt-auto border-t border-slate-100 flex items-center justify-between">
+                  <span className="group/btn inline-flex items-center gap-2 text-sm font-semibold text-[#0070F3] group-hover:text-[#0051B3] transition-colors duration-200">
                     <span>View Project</span>
                     <ArrowRight
                       size={15}
-                      className="transition-transform duration-300 group-hover/btn:translate-x-1.5"
+                      className="transition-transform duration-300 group-hover:translate-x-1.5"
                     />
-                  </button>
+                  </span>
+                  {project.liveUrl && (
+                    <span className="text-[11px] font-medium text-slate-400 flex items-center gap-1">
+                      Live App <ExternalLink size={11} />
+                    </span>
+                  )}
                 </div>
               </div>
             </motion.div>
@@ -152,12 +212,16 @@ const ProjectsSection = () => {
       {/* Project Detail Modal */}
       <AnimatePresence>
         {selectedProject && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm">
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-md"
+            onClick={() => setSelectedProject(null)}
+          >
             <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 20 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, scale: 0.92, y: 25, filter: "blur(8px)" }}
+              animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, scale: 0.94, y: 20, filter: "blur(6px)" }}
+              transition={{ duration: 0.4, ease: ultraSmoothEase }}
+              onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden max-h-[90vh] flex flex-col"
             >
               {/* Header Image */}
@@ -169,7 +233,7 @@ const ProjectsSection = () => {
                 />
                 <button
                   onClick={() => setSelectedProject(null)}
-                  className="absolute top-4 right-4 p-2 rounded-full bg-black/50 hover:bg-black/80 text-white backdrop-blur-md transition-colors"
+                  className="absolute top-4 right-4 p-2 rounded-full bg-black/50 hover:bg-black/80 text-white backdrop-blur-md transition-colors cursor-pointer"
                   aria-label="Close modal"
                 >
                   <X size={18} />
@@ -193,7 +257,7 @@ const ProjectsSection = () => {
                 </div>
 
                 {/* Key Metrics */}
-                <div className="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-blue-50/60 border border-blue-100">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-blue-50/60 border border-blue-100">
                   {selectedProject.metrics.map((metric, i) => (
                     <div key={i} className="text-center">
                       <span className="block text-xs font-bold text-[#0070F3]">
@@ -206,7 +270,7 @@ const ProjectsSection = () => {
                 {/* Key Highlights */}
                 <div>
                   <h4 className="text-sm font-bold text-[#0B132B] uppercase tracking-wider mb-3">
-                    Project Deliverables & Impact
+                    Project Deliverables & Technical Architecture
                   </h4>
                   <ul className="space-y-2">
                     {selectedProject.keyHighlights.map((highlight, i) => (
@@ -236,21 +300,38 @@ const ProjectsSection = () => {
                 </div>
 
                 {/* Actions */}
-                <div className="pt-4 flex items-center justify-end gap-3 border-t border-slate-100">
+                <div className="pt-4 flex flex-wrap items-center justify-end gap-3 border-t border-slate-100">
                   <button
                     onClick={() => setSelectedProject(null)}
-                    className="px-5 py-2.5 rounded-full text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
+                    className="px-5 py-2.5 rounded-full text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
                   >
                     Close
                   </button>
-                  <a
-                    href="#contact"
-                    onClick={() => setSelectedProject(null)}
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-[#0070F3] hover:bg-[#0084FF] shadow-lg shadow-blue-500/25 transition-all"
-                  >
-                    <span>Discuss Similar Project</span>
-                    <ExternalLink size={14} />
-                  </a>
+
+                  {selectedProject.githubUrl && (
+                    <a
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-all cursor-pointer"
+                    >
+                      <Github size={15} />
+                      <span>GitHub</span>
+                    </a>
+                  )}
+
+                  {selectedProject.liveUrl && (
+                    <a
+                      href={selectedProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-[#0070F3] hover:bg-[#0084FF] shadow-lg shadow-blue-500/25 transition-all cursor-pointer"
+                    >
+                      <Globe size={15} />
+                      <span>Live App</span>
+                      <ExternalLink size={14} />
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.div>

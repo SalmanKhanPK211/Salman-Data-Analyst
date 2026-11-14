@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Sparkles, BarChart3, LayoutDashboard, ArrowRight } from "lucide-react";
+import { ultraSmoothEase, transitionFluidSpring } from "@/lib/animations";
 
 const services = [
   {
@@ -30,10 +31,10 @@ const ServicesSection = () => {
       <div className="container mx-auto px-4 md:px-8 lg:px-12">
         {/* Section Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 24, filter: "blur(6px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.7, ease: ultraSmoothEase }}
           className="text-center mb-16"
         >
           <div className="inline-flex items-center gap-2 text-sm font-bold text-[#0070F3] tracking-wide uppercase mb-2">
@@ -53,31 +54,35 @@ const ServicesSection = () => {
             return (
               <motion.div
                 key={service.title}
-                initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 35 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: 35, filter: "blur(6px)" }
+                }
+                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{
-                  duration: 0.6,
+                  duration: 0.7,
                   delay: index * 0.12,
-                  ease: [0.22, 1, 0.36, 1],
+                  ease: ultraSmoothEase,
                 }}
                 whileHover={
                   shouldReduceMotion
                     ? {}
                     : {
                         y: -6,
-                        transition: { duration: 0.25, ease: "easeOut" },
+                        transition: { duration: 0.35, ease: ultraSmoothEase },
                       }
                 }
-                className="group relative flex flex-col p-8 rounded-2xl bg-white border border-slate-100 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:border-blue-300/60 hover:shadow-[0_16px_36px_rgba(0,112,243,0.1)] transition-all duration-300"
+                className="group relative flex flex-col p-8 rounded-2xl bg-white border border-slate-100 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:border-blue-300/60 hover:shadow-[0_16px_40px_rgba(0,112,243,0.1)] transition-all duration-400"
               >
                 {/* Service Icon with Smooth Scale Animation on Hover */}
-                <div className="w-14 h-14 rounded-2xl bg-blue-50/90 text-[#0070F3] flex items-center justify-center mb-6 group-hover:bg-[#0070F3] group-hover:text-white group-hover:scale-110 shadow-sm transition-all duration-300">
+                <div className="w-14 h-14 rounded-2xl bg-blue-50/90 text-[#0070F3] flex items-center justify-center mb-6 group-hover:bg-[#0070F3] group-hover:text-white group-hover:scale-110 shadow-sm transition-all duration-400">
                   <Icon size={26} />
                 </div>
 
                 {/* Title */}
-                <h3 className="text-xl font-bold text-[#0B132B] mb-3 tracking-tight group-hover:text-[#0070F3] transition-colors">
+                <h3 className="text-xl font-bold text-[#0B132B] mb-3 tracking-tight group-hover:text-[#0070F3] transition-colors duration-300">
                   {service.title}
                 </h3>
 
@@ -100,12 +105,12 @@ const ServicesSection = () => {
                 <div className="pt-4 border-t border-slate-100">
                   <a
                     href="#contact"
-                    className="inline-flex items-center gap-2 text-xs font-bold text-[#0070F3] group-hover:text-[#0051B3] uppercase tracking-wider transition-colors"
+                    className="inline-flex items-center gap-2 text-xs font-bold text-[#0070F3] group-hover:text-[#0051B3] uppercase tracking-wider transition-colors duration-200"
                   >
                     <span>Get Started</span>
                     <ArrowRight
                       size={14}
-                      className="transition-transform duration-300 group-hover:translate-x-1"
+                      className="transition-transform duration-300 group-hover:translate-x-1.5"
                     />
                   </a>
                 </div>

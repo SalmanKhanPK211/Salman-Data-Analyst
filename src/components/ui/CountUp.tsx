@@ -13,13 +13,13 @@ interface CountUpProps {
 export const CountUp = ({
   end,
   decimals = 0,
-  duration = 2,
+  duration = 2.2,
   suffix = "",
   prefix = "",
   className = "",
 }: CountUpProps) => {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.5 });
+  const isInView = useInView(ref, { once: true, amount: 0.4 });
   const shouldReduceMotion = useReducedMotion();
   const [value, setValue] = useState(0);
 
@@ -37,8 +37,9 @@ export const CountUp = ({
     const animateCount = (timestamp: number) => {
       if (!startTime) startTime = timestamp;
       const progress = Math.min((timestamp - startTime) / (duration * 1000), 1);
-      // Ease out expo for a crisp, smooth counter
-      const easeOut = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      
+      // Ultra-smooth quartic ease-out curve (gentle start, silky deceleration)
+      const easeOut = 1 - Math.pow(1 - progress, 4);
       const current = easeOut * end;
 
       setValue(current);

@@ -6,6 +6,17 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #0070F3;
+  color: #ffffff;
 }
 
 @layer base {
