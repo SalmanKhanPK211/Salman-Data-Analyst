@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { GraduationCap, Star, Trophy, ArrowRight } from "lucide-react";
-import aboutImg from "@/assets/about-analytics.png";
+import aboutImg from "@/assets/about-analytics.webp";
 import CountUp from "./ui/CountUp";
 import { ultraSmoothEase, transitionFluidSpring } from "@/lib/animations";
 
@@ -55,8 +55,11 @@ const AboutSection = () => {
                 <img
                   src={aboutImg}
                   alt="Data Analytics Workspace"
-                  className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
                   loading="lazy"
+                  decoding="async"
+                  width={448}
+                  height={355}
+                  className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
               </div>
             </div>

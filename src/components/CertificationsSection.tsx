@@ -1,14 +1,14 @@
 import { useState, useRef, useMemo } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Award, ExternalLink, X, CheckCircle2, Calendar, ShieldCheck, Copy, Check } from "lucide-react";
-import certDabi from "@/assets/certificates/cert-digiskills-dabi.jpg";
-import certCisco from "@/assets/certificates/cert-cisco-datascience.jpg";
-import certMysql from "@/assets/certificates/cert-cursa-mysql.jpg";
-import certActAi from "@/assets/certificates/cert-actai-training.jpg";
-import certIccgi from "@/assets/certificates/cert-iccgi-speaker.jpg";
-import certUkri from "@/assets/certificates/cert-ukri-ml-climate.jpg";
-import certCoursera from "@/assets/certificates/cert-coursera-iot.jpg";
-import certDen from "@/assets/certificates/cert-den-webdev-internship.jpg";
+import certDabi from "@/assets/certificates/cert-digiskills-dabi.webp";
+import certCisco from "@/assets/certificates/cert-cisco-datascience.webp";
+import certMysql from "@/assets/certificates/cert-cursa-mysql.webp";
+import certActAi from "@/assets/certificates/cert-actai-training.webp";
+import certIccgi from "@/assets/certificates/cert-iccgi-speaker.webp";
+import certUkri from "@/assets/certificates/cert-ukri-ml-climate.webp";
+import certCoursera from "@/assets/certificates/cert-coursera-iot.webp";
+import certDen from "@/assets/certificates/cert-den-webdev-internship.webp";
 import { ultraSmoothEase } from "@/lib/animations";
 
 export type Certificate = {
@@ -213,6 +213,7 @@ const CertificationsSection = () => {
                     src={cert.image}
                     alt={cert.title}
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transform transition-transform duration-700 ease-out group-hover:scale-106"
                   />
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4 backdrop-blur-[2px]">
@@ -277,6 +278,7 @@ const CertificationsSection = () => {
                 <img
                   src={selectedCert.image}
                   alt={selectedCert.title}
+                  decoding="async"
                   className="w-full h-full object-contain rounded-xl shadow-inner"
                 />
                 <button

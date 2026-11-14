@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion";
 import { Download, ArrowRight } from "lucide-react";
-import salmanPortrait from "@/assets/salman-portrait-new.png";
+import salmanPortrait from "@/assets/salman-portrait-new.webp";
 import { ExcelIcon, PythonIcon, PowerBIIcon } from "./TechIcons";
 import { ultraSmoothEase, transitionFluidSpring } from "@/lib/animations";
 
@@ -264,8 +264,12 @@ const HeroSection = () => {
                   <img
                     src={salmanPortrait}
                     alt="Salman Khan - Data Analyst"
-                    className="w-[250px] sm:w-[270px] md:w-[290px] lg:w-[310px] h-auto max-h-[490px] object-contain drop-shadow-[0_20px_45px_rgba(0,0,0,0.55)] select-none pointer-events-none"
+                    fetchPriority="high"
                     loading="eager"
+                    decoding="async"
+                    width={310}
+                    height={465}
+                    className="w-[250px] sm:w-[270px] md:w-[290px] lg:w-[310px] h-auto max-h-[490px] object-contain drop-shadow-[0_20px_45px_rgba(0,0,0,0.55)] select-none pointer-events-none"
                   />
                 </motion.div>
               </motion.div>

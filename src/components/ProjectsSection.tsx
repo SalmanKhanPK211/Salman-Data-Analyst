@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowRight, X, ExternalLink, CheckCircle2, Github, Globe, Sparkles } from "lucide-react";
-import projectExcel from "@/assets/project-excel.png";
-import projectPowerBI from "@/assets/project-powerbi.png";
-import projectPython from "@/assets/project-python.png";
-import projectWaterAngel from "@/assets/project-waterangel.jpg";
-import projectResearchPilot from "@/assets/project-researchpilot.png";
+import projectExcel from "@/assets/project-excel.webp";
+import projectPowerBI from "@/assets/project-powerbi.webp";
+import projectPython from "@/assets/project-python.webp";
+import projectWaterAngel from "@/assets/project-waterangel.webp";
+import projectResearchPilot from "@/assets/project-researchpilot.webp";
 import { ultraSmoothEase } from "@/lib/animations";
 
 export type Project = {
@@ -162,6 +162,7 @@ const ProjectsSection = () => {
                   src={project.image}
                   alt={project.title}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-106"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-35 transition-opacity duration-500" />
@@ -229,6 +230,7 @@ const ProjectsSection = () => {
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.title}
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
                 <button
