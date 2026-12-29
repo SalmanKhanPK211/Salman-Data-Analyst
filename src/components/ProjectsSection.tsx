@@ -1,12 +1,25 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowRight, X, ExternalLink, CheckCircle2, Github, Globe, Sparkles } from "lucide-react";
+import { ArrowRight, X, ExternalLink, CheckCircle2, Github, Globe, Sparkles, Images } from "lucide-react";
 import projectExcel from "@/assets/project-excel.webp";
 import projectPowerBI from "@/assets/project-powerbi.webp";
 import projectPython from "@/assets/project-python.webp";
 import projectWaterAngel from "@/assets/project-waterangel.webp";
+import waterAngelFeatures from "@/assets/water-angel/features.webp";
+import waterAngelHardware from "@/assets/water-angel/hardware.webp";
+import waterAngelHome from "@/assets/water-angel/pwa-home.webp";
+import waterAngelAnalytics from "@/assets/water-angel/pwa-analytics.webp";
+import waterAngelControl from "@/assets/water-angel/pwa-control.webp";
+import waterAngelAlerts from "@/assets/water-angel/pwa-alerts.webp";
 import projectResearchPilot from "@/assets/project-researchpilot.webp";
+import projectDawaCard from "@/assets/project-dawacard.webp";
+import projectUosGpa from "@/assets/project-uosgpa.webp";
 import { ultraSmoothEase } from "@/lib/animations";
+
+export type ProjectGalleryItem = {
+  src: string;
+  caption: string;
+};
 
 export type Project = {
   id: string;
@@ -14,6 +27,7 @@ export type Project = {
   category: string;
   description: string;
   image: string;
+  gallery?: ProjectGalleryItem[];
   tags: string[];
   metrics: string[];
   keyHighlights: string[];
@@ -29,6 +43,15 @@ const projectsData: Project[] = [
     category: "IoT & Smart Analytics",
     description: "Autonomous, offline-first IoT water monitoring and management system with predictive consumption analytics.",
     image: projectWaterAngel,
+    gallery: [
+      { src: projectWaterAngel, caption: "System Overview" },
+      { src: waterAngelHardware, caption: "ESP32 & TDS Circuit" },
+      { src: waterAngelFeatures, caption: "Traditional vs Smart" },
+      { src: waterAngelHome, caption: "PWA Tank Monitor" },
+      { src: waterAngelAnalytics, caption: "PWA Analytics" },
+      { src: waterAngelControl, caption: "Auto Pump Control" },
+      { src: waterAngelAlerts, caption: "Leak & TDS Alerts" },
+    ],
     tags: ["IoT", "ESP32", "FreeRTOS", "Machine Learning", "PWA", "Supabase"],
     metrics: ["Real-time Tank Level", "TDS Quality Sensor", "Autonomous Pump Logic", "Weekly ML Forecast"],
     keyHighlights: [
@@ -54,7 +77,42 @@ const projectsData: Project[] = [
       "Implemented instant multi-format citation export (BibTeX, APA, MLA) and comparative paper matrix analysis.",
     ],
     liveUrl: "https://paper-clarity-ai.lovable.app",
+    githubUrl: "https://github.com/SalmanKhanPK211/ResearchPiolot_AI",
     badge: "AI Platform",
+  },
+  {
+    id: "dawacard-lite",
+    title: "DawaCard Lite – AI Health & Medication Card",
+    category: "Healthcare & AI",
+    description: "Portable bilingual (English & Urdu) health summary, AI prescription reader, and offline emergency QR card.",
+    image: projectDawaCard,
+    tags: ["React", "TypeScript", "Gemini AI", "Supabase", "IndexedDB", "Tailwind CSS"],
+    metrics: ["EN / اردو Bilingual", "AI Prescription Reader", "Offline Emergency QR"],
+    keyHighlights: [
+      "Built a local-first medication & allergy record manager backed by IndexedDB with optional Supabase cloud sync.",
+      "Integrated Google Gemini AI prescription scanning with mandatory human verification before saving candidate fields.",
+      "Engineered an offline Emergency QR health pass for EMTs, 4-box daily pill schedule, and A4 print-to-PDF summary.",
+    ],
+    liveUrl: "https://dawa-card-lite.vercel.app",
+    githubUrl: "https://github.com/SalmanKhanPK211/DawaCard-Lite",
+    badge: "Healthcare AI MVP",
+  },
+  {
+    id: "uoswabi-gpa",
+    title: "UOSWABI GPA/CGPA Calculator",
+    category: "EdTech & Full-Stack",
+    description: "Official University of Swabi GPA & cumulative CGPA tracker with AI academic insights and PDF/Excel export.",
+    image: projectUosGpa,
+    tags: ["TanStack Start", "React", "TypeScript", "Supabase", "Recharts", "jsPDF"],
+    metrics: ["Auto CGPA Tracking", "AI Study Insights", "PDF & Excel Export"],
+    keyHighlights: [
+      "Engineered an academic GPA/CGPA calculator implementing University of Swabi grading rules and department catalogs.",
+      "Built interactive Recharts semester GPA & CGPA trend visualizations alongside AI-powered performance insights.",
+      "Added jsPDF grade report generation, XLSX subject import/export, and persistent semester history via Supabase.",
+    ],
+    liveUrl: "https://uoswabi-gpa-calculator.lovable.app",
+    githubUrl: "https://github.com/SalmanKhanPK211/UOS-GPA-CALCULATOR",
+    badge: "Live Campus Tool",
   },
   {
     id: "sales-dashboard",
@@ -103,6 +161,13 @@ const projectsData: Project[] = [
 const ProjectsSection = () => {
   const shouldReduceMotion = useReducedMotion();
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [activeImage, setActiveImage] = useState<string>("");
+
+  useEffect(() => {
+    if (selectedProject) {
+      setActiveImage(selectedProject.image);
+    }
+  }, [selectedProject]);
 
   return (
     <section id="projects" className="py-24 bg-[#F8FAFC] relative overflow-hidden">
@@ -163,7 +228,7 @@ const ProjectsSection = () => {
                   alt={project.title}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover object-center transform transition-transform duration-700 ease-out group-hover:scale-106"
+                  className="w-full h-full object-cover object-top transform transition-transform duration-700 ease-out group-hover:scale-106"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-35 transition-opacity duration-500" />
                 
@@ -171,6 +236,14 @@ const ProjectsSection = () => {
                   <div className="absolute top-3 left-3">
                     <span className="px-2.5 py-1 rounded-md text-[10px] font-bold bg-[#0070F3] text-white shadow-sm flex items-center gap-1">
                       <Sparkles size={11} /> {project.badge}
+                    </span>
+                  </div>
+                )}
+
+                {project.gallery && project.gallery.length > 1 && (
+                  <div className="absolute bottom-3 right-3">
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-black/65 backdrop-blur-sm text-white flex items-center gap-1">
+                      <Images size={11} /> {project.gallery.length} Visuals
                     </span>
                   </div>
                 )}
@@ -226,12 +299,12 @@ const ProjectsSection = () => {
               className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden max-h-[90vh] flex flex-col"
             >
               {/* Header Image */}
-              <div className="relative h-56 sm:h-64 bg-slate-900 w-full overflow-hidden">
+              <div className="relative h-64 sm:h-72 bg-slate-950 w-full overflow-hidden flex items-center justify-center shrink-0">
                 <img
-                  src={selectedProject.image}
+                  src={activeImage || selectedProject.image}
                   alt={selectedProject.title}
                   decoding="async"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
                 <button
                   onClick={() => setSelectedProject(null)}
@@ -246,6 +319,48 @@ const ProjectsSection = () => {
                   </span>
                 </div>
               </div>
+
+              {/* Optional Multi-Visual Gallery Switcher */}
+              {selectedProject.gallery && selectedProject.gallery.length > 1 && (
+                <div className="px-6 py-3 bg-slate-50 border-b border-slate-100 flex items-center gap-2.5 overflow-x-auto shrink-0">
+                  {selectedProject.gallery.map((item) => {
+                    const isSelected = (activeImage || selectedProject.image) === item.src;
+                    return (
+                      <button
+                        key={item.caption}
+                        type="button"
+                        onClick={() => setActiveImage(item.src)}
+                        className={`flex-none flex flex-col items-center gap-1 group cursor-pointer transition-all ${
+                          isSelected ? "opacity-100" : "opacity-65 hover:opacity-100"
+                        }`}
+                      >
+                        <div
+                          className={`w-16 h-11 rounded-lg overflow-hidden border-2 transition-all bg-slate-900 ${
+                            isSelected
+                              ? "border-[#0070F3] shadow-sm scale-105"
+                              : "border-transparent group-hover:border-slate-300"
+                          }`}
+                        >
+                          <img
+                            src={item.src}
+                            alt={item.caption}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <span
+                          className={`text-[10px] font-medium max-w-[76px] truncate ${
+                            isSelected ? "text-[#0070F3] font-semibold" : "text-slate-500"
+                          }`}
+                        >
+                          {item.caption}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
               {/* Modal Body */}
               <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
